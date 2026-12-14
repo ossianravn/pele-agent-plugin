@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pele-board",
+  "displayName": "Pele Board",
+  "version": "0.3.0",
+  "description": "Lets your agent show plans, processes, architecture and progress as live diagrams in your browser.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show me a diagram of how this project is structured",
+    "Plan this task as a live diagram on the Pele Board and update it as you go",
+    "Trace how a request moves through this codebase as a sequence diagram"
+  ],
+  "author": {
+    "name": "Ossian Ravn",
+    "url": "https://github.com/ossianravn"
+  },
+  "homepage": "https://github.com/ossianravn/pele-agent-plugin",
+  "repository": "https://github.com/ossianravn/pele-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "diagrams",
+    "mermaid",
+    "visualization",
+    "mcp"
+  ]
+}

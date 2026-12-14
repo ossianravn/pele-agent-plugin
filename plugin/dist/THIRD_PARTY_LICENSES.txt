@@ -1,4 +1,4 @@
-pele@1.7.0
+pele@1.13.0
 
 MIT License
 

@@ -1,0 +1,14 @@
+{
+  "name": "pele-board",
+  "version": "0.3.0",
+  "description": "Lets your agent show plans, processes, architecture and progress as live diagrams in your browser.",
+  "mcpServers": {
+    "pele-board": {
+      "command": "node",
+      "args": ["${extensionPath}${/}plugin${/}dist${/}server.mjs"],
+      "env": {
+        "PELE_BOARD_PROJECT": "${workspacePath}"
+      }
+    }
+  }
+}

@@ -15,22 +15,38 @@ let mounted = null;
 let project = '';
 
 const TYPE_NAMES = {
+  agentflow: 'Agentflow',
+  architecture: 'Architecture',
+  block: 'Block',
+  c4: 'C4',
+  class: 'Class',
+  cynefin: 'Cynefin',
+  er: 'Entity relationship',
+  eventmodeling: 'Event modeling',
   flowchart: 'Flowchart',
+  gantt: 'Gantt',
+  gitGraph: 'Git graph',
+  ishikawa: 'Ishikawa',
+  journey: 'User journey',
+  kanban: 'Kanban',
+  mindmap: 'Mind map',
+  packet: 'Packet',
+  pie: 'Pie',
+  quadrantChart: 'Quadrant chart',
+  radar: 'Radar',
+  railroad: 'Railroad',
+  requirement: 'Requirement',
+  sankey: 'Sankey',
   sequence: 'Sequence',
   state: 'State',
-  class: 'Class',
-  er: 'Entity relationship',
-  gantt: 'Gantt',
-  journey: 'User journey',
-  xychart: 'XY chart',
-  quadrantChart: 'Quadrant chart',
-  gitGraph: 'Git graph',
+  swimlane: 'Swimlane',
+  timeline: 'Timeline',
+  treemap: 'Treemap',
   treeView: 'Tree view',
-  mindmap: 'Mind map',
-  c4: 'C4',
-  eventmodeling: 'Event modeling',
   usecase: 'Use case',
+  venn: 'Venn',
   wardley: 'Wardley map',
+  xychart: 'XY chart',
 };
 
 function typeName(type) {
@@ -176,8 +192,9 @@ $('copy').addEventListener('click', async () => {
 });
 
 const EXPORTED_VARIABLES = [
-  '--pele-bg', '--pele-fg', '--pele-muted', '--pele-line', '--pele-surface', '--pele-surface-alt',
-  '--pele-border', '--pele-accent', '--pele-critical', '--pele-radius', '--pele-font', '--pele-font-mono',
+  '--pele-bg', '--pele-fg', '--pele-fg-on-light', '--pele-fg-on-dark', '--pele-muted', '--pele-line',
+  '--pele-surface', '--pele-surface-alt', '--pele-border', '--pele-accent', '--pele-critical', '--pele-error',
+  '--pele-radius', '--pele-font', '--pele-font-mono',
   '--done-fill', '--done-stroke', '--active-fill', '--active-stroke', '--blocked-fill', '--blocked-stroke',
   '--todo-stroke',
 ];

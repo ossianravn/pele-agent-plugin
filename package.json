@@ -1,8 +1,8 @@
 {
   "name": "pele-board",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Lets Claude Code and Codex show you plans, processes and architecture as live diagrams.",
+  "description": "Lets Claude Code, Codex, Antigravity and Gemini CLI show you plans, processes and architecture as live diagrams.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -17,7 +17,7 @@
     "@modelcontextprotocol/sdk": "1.32.1",
     "@types/node": "26.6.5",
     "esbuild": "0.28.2",
-    "pele": "1.7.0",
+    "pele": "1.13.0",
     "typescript": "7.0.2",
     "zod": "4.6.7"
   }

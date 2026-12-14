@@ -21,6 +21,8 @@
 
   --pele-bg: var(--card);
   --pele-fg: var(--fg);
+  --pele-fg-on-light: #18181b;
+  --pele-fg-on-dark: #f4f4f5;
   --pele-muted: var(--muted);
   --pele-line: #52525b;
   --pele-surface: #f4f4f5;
@@ -28,6 +30,7 @@
   --pele-border: #a1a1aa;
   --pele-accent: var(--accent);
   --pele-critical: #dc2626;
+  --pele-error: var(--pele-critical);
   --pele-radius: 6px;
   --pele-font: var(--font);
   --pele-font-mono: var(--font-mono);

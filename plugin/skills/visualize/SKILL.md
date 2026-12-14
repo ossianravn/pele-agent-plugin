@@ -17,26 +17,60 @@ One diagram should answer one question. Prefer two small diagrams over one that 
 
 ## Pick the diagram
 
+### Flow, agents and behavior
+
 | To show | Use |
 | --- | --- |
-| Steps, decisions, pipelines, dependencies | `flowchart LR` (or `TB` when it is deep) |
-| Who calls whom, in what order | `sequenceDiagram` |
-| Who does which step across people or systems | `swimlane-beta LR` |
-| Lifecycle or modes | `stateDiagram-v2` |
-| Components and how they connect | `flowchart` with `subgraph` groups, or `architecture-beta` |
-| Tables and relations | `erDiagram` |
-| Types and their relations | `classDiagram` |
-| Schedule and phases | `gantt` or `timeline` |
-| Work items by status | `kanban` |
-| Ideas around a topic | `mindmap` |
-| A file or folder layout | `treeView-beta` |
-| Causes of a problem | `ishikawa-beta` |
-| Numbers | `pie`, `xychart`, `quadrantChart`, `sankey`, `treemap-beta`, `radar-beta` |
-| Agents, tools and their flow | `agentflow-beta` |
-| Branches and merges | `gitGraph` |
+| Steps, decisions, pipelines, migration plans, dependencies | `flowchart LR` (or `TB` when it is deep) |
+| Who calls whom, request traces, webhooks, race conditions | `sequenceDiagram` |
+| Handoffs across teams, roles or systems | `swimlane-beta LR` |
+| Multi-agent workflows, subagents, tools and reference docs | `agentflow-beta` |
+| Lifecycles, modes and state transitions | `stateDiagram-v2` |
+| User or developer experience across steps (scored 1–5) | `journey` |
 
-The pele-specific types are less well known; see [pele diagram types](references/pele-diagrams.md) before using
-any type ending in `-beta`, `eventmodeling` or `block`.
+### Structure, code and protocols
+
+| To show | Use |
+| --- | --- |
+| Services, queues and cloud topology | `architecture-beta` (or `flowchart` with `subgraph`) |
+| Software architecture at system, container, component, dynamic or deployment level | `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` |
+| Fixed-grid layers, components or hardware/UI regions | `block` |
+| Database tables, keys and relations | `erDiagram` |
+| Types, interfaces and class relations | `classDiagram` |
+| File, folder or module layout | `treeView-beta` |
+| Event-driven slices (UI, commands, events, processors) | `eventmodeling` |
+| Actors, system boundaries and feature scope | `usecase-beta` |
+| Specs, requirements and which code or tests satisfy them | `requirementDiagram` |
+| Binary frames, wire headers and bit fields | `packet` |
+| CLI, DSL, config or parser grammars | `railroad-ebnf-beta` (or `-abnf-beta`, `-peg-beta`, `railroad-beta`) |
+
+### Time, work and git
+
+| To show | Use |
+| --- | --- |
+| Release schedules, phases and critical path | `gantt` |
+| Chronological milestones or incident timelines | `timeline` |
+| Work items grouped by status column | `kanban` |
+| Branches, merges and release trains | `gitGraph` |
+
+### Analysis, decisions and numbers
+
+| To show | Use |
+| --- | --- |
+| Ideas, concepts or module maps around a topic | `mindmap` |
+| Root causes of a bug, outage or flaky test suite | `ishikawa-beta` |
+| Triage of open problems by uncertainty (clear to chaotic) | `cynefin-beta` |
+| Build-vs-buy, dependency maturity and evolution | `wardley-beta` |
+| Shared ownership, scope overlaps or intersections | `venn-beta` |
+| Two-axis trade-offs (effort vs fit, risk vs impact) | `quadrantChart` |
+| Multi-axis option scores (3+ dimensions) | `radar-beta` |
+| Part-to-whole shares | `pie` |
+| Trends, benchmarks, latency or bar/line metrics | `xychart` |
+| Volume, cost, token or traffic flows between stages | `sankey` |
+| Hierarchical size or budget breakdowns (bundle, LOC, CI) | `treemap-beta` |
+
+Read [pele diagram types](references/pele-diagrams.md) before using any type ending in `-beta`, or `C4*`,
+`block`, `eventmodeling`, `kanban`, `packet`, `requirementDiagram`, `sankey`, `journey` or `xychart`.
 
 ## Show progress on a living diagram
 

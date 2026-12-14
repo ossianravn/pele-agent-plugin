@@ -7,9 +7,10 @@ export type Checked =
 const SUPPORTED_HEADERS = [
   'flowchart', 'sequenceDiagram', 'stateDiagram-v2', 'classDiagram', 'erDiagram', 'gantt', 'timeline',
   'journey', 'kanban', 'mindmap', 'gitGraph', 'pie', 'xychart', 'quadrantChart', 'sankey', 'treemap-beta',
-  'block', 'C4Context', 'requirementDiagram', 'packet', 'architecture-beta', 'swimlane-beta',
-  'agentflow-beta', 'treeView-beta', 'ishikawa-beta', 'radar-beta', 'venn-beta', 'cynefin-beta',
-  'wardley-beta', 'usecase-beta', 'eventmodeling', 'railroad-ebnf-beta',
+  'block', 'C4Context', 'C4Container', 'C4Component', 'C4Dynamic', 'C4Deployment', 'requirementDiagram',
+  'packet', 'architecture-beta', 'swimlane-beta', 'agentflow-beta', 'treeView-beta', 'ishikawa-beta',
+  'radar-beta', 'venn-beta', 'cynefin-beta', 'wardley-beta', 'usecase-beta', 'eventmodeling',
+  'railroad-ebnf-beta', 'railroad-abnf-beta', 'railroad-peg-beta', 'railroad-beta',
 ];
 
 /** Runs the full pele pipeline so the agent learns about every error the viewer would show. */

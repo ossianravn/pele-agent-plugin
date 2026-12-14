@@ -172,9 +172,11 @@ export class Board {
 
 /** Names the board after the user's project. Hosts that start servers in the plugin folder get no name. */
 export function projectName(pluginRoot: string): string {
-  const dir = process.env.PELE_BOARD_PROJECT || process.cwd();
+  const configured = process.env.PELE_BOARD_PROJECT;
+  const hasConfigured = Boolean(configured && !/^\$\{[^}]+\}$/.test(configured));
+  const dir = hasConfigured ? configured! : process.cwd();
   const fromPlugin = relative(pluginRoot, dir);
   const insidePlugin = !isAbsolute(fromPlugin) && fromPlugin.split(sep)[0] !== '..';
-  if (!process.env.PELE_BOARD_PROJECT && insidePlugin) return '';
+  if (!hasConfigured && insidePlugin) return '';
   return basename(dir);
 }

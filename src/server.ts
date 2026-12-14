@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { Board, projectName } from './board.js';
 import { checkDiagram, describeError } from './diagram.js';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 const INSTRUCTIONS = `Shows Mermaid diagrams to the user on a live page in their browser, rendered by pele.
 Use show_diagram when a picture explains work better than prose: a plan, a process, an architecture,

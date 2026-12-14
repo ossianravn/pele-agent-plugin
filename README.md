@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="Pele Board: live diagrams for Claude Code and Codex" width="100%">
+  <img src="docs/banner.jpg" alt="Pele Board: live diagrams for Claude Code, Codex, Antigravity and Gemini CLI" width="100%">
 </p>
 
 <p align="center">
   <strong>See what your coding agent is thinking.</strong><br>
-  It draws plans, processes and architecture as diagrams on a live page in your browser,<br>
+  It draws plans, processes, architecture and metrics as diagrams on a live page in your browser,<br>
   and updates them as the work moves on.
 </p>
 
 <p align="center">
-  <a href="#claude-code"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757"></a> <a href="#codex"><img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f"></a> <a href="https://pele.run"><img alt="Rendered by pele" src="https://img.shields.io/badge/rendered_by-pele-e8590c"></a> <img alt="Node.js 20 or later" src="https://img.shields.io/badge/node-%E2%89%A520-5fa04e"> <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="#claude-code"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757"></a> <a href="#codex"><img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f"></a> <a href="#antigravity-agy"><img alt="Antigravity" src="https://img.shields.io/badge/Antigravity-plugin-4285f4"></a> <a href="#gemini-cli"><img alt="Gemini CLI" src="https://img.shields.io/badge/Gemini_CLI-extension-8e75b2"></a> <a href="https://pele.run"><img alt="Rendered by pele" src="https://img.shields.io/badge/rendered_by-pele-e8590c"></a> <img alt="Node.js 20 or later" src="https://img.shields.io/badge/node-%E2%89%A520-5fa04e"> <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#first-use">First use</a> · <a href="#examples">Examples</a> · <a href="#what-it-can-draw">What it can draw</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy">Privacy</a>
+  <a href="#install">Install</a> · <a href="#daily-dev-tasks-with-agents">Daily dev tasks</a> · <a href="#examples">Examples</a> · <a href="#what-it-can-draw">What it can draw</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy">Privacy</a>
 </p>
 
 <picture>
@@ -39,8 +39,8 @@ migration has got. You rebuild the picture in your head. Pele Board lets the age
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or later (check with `node --version`) and Claude Code or the Codex CLI
-running on your own computer. No account or API key is needed.
+You need [Node.js](https://nodejs.org) 20 or later (check with `node --version`) and Claude Code, Codex,
+Antigravity (`agy`) or Gemini CLI running on your own computer. No account or API key is needed.
 
 ### Claude Code
 
@@ -79,6 +79,48 @@ codex plugin add pele-board@pele-board
 
 Start a new Codex session. Run `codex mcp list` and check that **pele-board** is listed as enabled.
 
+### Antigravity (agy)
+
+In a terminal, run:
+
+```sh
+agy plugin install https://github.com/ossianravn/pele-agent-plugin/tree/main/plugin
+```
+
+Start a new Antigravity session (CLI, App or IDE). Run `agy plugin list` and check that **pele-board** is listed
+as enabled with the `visualize` skill and `pele-board` MCP server.
+
+<details>
+<summary>From a local clone or workspace folder</summary>
+
+```sh
+# Install globally from a local clone
+agy plugin install ./plugin
+
+# Or copy plugin/ into .agents/plugins/pele-board/ inside one repo for workspace-only use
+```
+
+</details>
+
+### Gemini CLI
+
+In a terminal, run:
+
+```sh
+gemini extensions install https://github.com/ossianravn/pele-agent-plugin
+```
+
+Restart Gemini CLI. Run `/extensions list` (or `gemini extensions list`) and check that **pele-board** is enabled.
+
+<details>
+<summary>From a local clone</summary>
+
+```sh
+gemini extensions link .
+```
+
+</details>
+
 ## First use
 
 Ask for a picture of something in your project:
@@ -103,12 +145,25 @@ On the board you can:
 The board belongs to one agent session. When the session ends, the open page keeps showing the last diagrams and
 says it is offline.
 
+## Daily dev tasks with agents
+
+Most daily agent sessions fall into the same handful of engineering tasks. Ask in plain words; the `visualize`
+skill picks the diagram type that matches the question:
+
+| Daily task | What you ask the agent | Diagrams it picks |
+| --- | --- | --- |
+| **Orient in a repo or PR** | "Where does webhook code live?", "How does a request flow through this service?", "Draw our schema" | `treeView-beta`, `sequenceDiagram`, `architecture-beta`, `C4*`, `erDiagram`, `classDiagram` |
+| **Plan and track work** | "Plan this migration and update it as you go", "Show how your subagents will split this", "Track open tasks" | `flowchart` (`done`/`active`/`blocked`/`todo`), `agentflow-beta`, `kanban`, `gantt`, `timeline`, `gitGraph` |
+| **Debug and triage** | "Why does double-clicking charge twice?", "Map why E2E is flaky", "What states can a job enter?" | `sequenceDiagram`, `ishikawa-beta`, `stateDiagram-v2`, `swimlane-beta`, `cynefin-beta` |
+| **Benchmark and decide** | "Where does our CI time go?", "Chart p50/p95 latency", "Compare queue options", "Build vs buy" | `treemap-beta`, `xychart`, `sankey`, `quadrantChart`, `radar-beta`, `wardley-beta`, `venn-beta`, `pie` |
+| **Document specs and syntax** | "Draw the query parser grammar", "Map requirements to tests", "Sketch event flow or wire format" | `railroad-ebnf-beta`, `requirementDiagram`, `usecase-beta`, `eventmodeling`, `packet`, `block`, `journey`, `mindmap` |
+
 ## Examples
 
-Ask in plain words; the agent picks the diagram that fits. The first example is a real Claude Code run on this
-repository. The others show what the board displays for common requests.
+The first example is a real Claude Code run on this repository. The others show what the board displays for daily
+engineering and agent workflows.
 
-[Get a tour of a codebase](#get-a-tour-of-a-codebase) · [Debug a race condition](#debug-a-race-condition) · [Map a data model](#map-a-data-model) · [Explain a process across people and systems](#explain-a-process-across-people-and-systems) · [Model a lifecycle](#model-a-lifecycle) · [Plan a release](#plan-a-release) · [Weigh options](#weigh-options) · [Find the root cause](#find-the-root-cause) · [Check how the agent will split up the work](#check-how-the-agent-will-split-up-the-work)
+[Tour a codebase](#get-a-tour-of-a-codebase) · [Map a repo](#orient-yourself-in-an-unfamiliar-repo) · [Check service blast radius](#check-service-blast-radius-before-merging) · [Debug a race condition](#debug-a-race-condition) · [Map a data model](#map-a-data-model) · [Explain an on-call process](#explain-a-process-across-people-and-systems) · [Model a lifecycle](#model-a-lifecycle) · [Track a refactor board](#track-a-refactor-on-a-task-board) · [Plan a release](#plan-a-release) · [Find where CI time goes](#find-where-ci-time-goes) · [Benchmark a fix](#benchmark-latency-before-and-after-a-fix) · [Weigh options](#weigh-options) · [Find the root cause](#find-the-root-cause) · [Document a syntax grammar](#document-a-query-or-cli-grammar) · [Check a multi-agent plan](#check-how-the-agent-will-split-up-the-work)
 
 ### Get a tour of a codebase
 
@@ -152,6 +207,79 @@ sequenceDiagram
     S-->>A: url, revision, viewers
   end
   P->>P: pele.mount or update
+```
+
+</details>
+
+### Orient yourself in an unfamiliar repo
+
+> I haven't touched the billing repo in months. Map out where the webhook, invoice and retry code lives.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/repo-map-dark.png">
+  <img alt="Billing service layout: Stripe signature verification and idempotency live in src/webhooks/stripe.ts, covered by tests/webhooks.test.ts; retries are separated in queue.ts." src="docs/examples/repo-map-light.png">
+</picture>
+
+**Billing service layout.** Stripe signature verification and idempotency live in `src/webhooks/stripe.ts`, covered by `tests/webhooks.test.ts`; dead-letter retries are isolated in `queue.ts`.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+treeView-beta
+  billing-service/
+    src/
+      webhooks/
+        stripe.ts :::highlight ## signature check and idempotency
+        queue.ts ## dead-letter retries
+      invoices/
+        builder.ts
+        pdf.ts
+      db/
+        migrations/
+    tests/
+      webhooks.test.ts :::highlight
+```
+
+</details>
+
+### Check service blast radius before merging
+
+> Before we merge the webhooks PR, draw the services and queues involved so I can see what touches Postgres.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/service-topology-dark.png">
+  <img alt="Billing topology: Both synchronous orders and retried Stripe webhooks write to Postgres; the webhook worker isolates spikes behind Retry Queue." src="docs/examples/service-topology-light.png">
+</picture>
+
+**Billing topology.** Both synchronous orders and retried Stripe webhooks write to Postgres; the webhook worker buffers spikes through Retry Queue before hitting the database.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+architecture-beta
+  group edge(cloud)[Edge]
+    service gateway(internet)[API Gateway] in edge
+    service stripe(cloud)[Stripe] in edge
+  group billing(server)[Billing]
+    service orders(server)[Orders API] in billing
+    service webhooks(server)[Webhook Worker] in billing
+  group data(database)[Storage]
+    service db(database)[Postgres] in data
+    service queue(disk)[Retry Queue] in data
+
+  gateway:R --> L:orders
+  stripe:R --> L:webhooks
+  orders:R --> L:db
+  webhooks:R --> L:queue
+  queue:T --> B:db
+
+  align row gateway orders db
+  align row stripe webhooks queue
+  align column gateway stripe
+  align column orders webhooks
+  align column db queue
 ```
 
 </details>
@@ -325,6 +453,35 @@ stateDiagram-v2
 
 </details>
 
+### Track a refactor on a task board
+
+> Break the TypeScript strict-mode migration into a board by status and keep it updated as you finish each module.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/sprint-board-dark.png">
+  <img alt="Strict-mode migration board: Shared types are done, auth middleware is in progress with the agent, webhook retry jitter is in review, and billing strict null checks are next." src="docs/examples/sprint-board-light.png">
+</picture>
+
+**Strict-mode migration board.** Shared types are done, auth middleware is in progress, webhook retry jitter is in review, and strict null checks in billing are queued next.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+kanban
+  todo[Queued]
+    t1[Strict null checks in billing]@{ ticket: ENG-214, priority: 'High' }
+    t2[Remove legacy v1 routes]@{ ticket: ENG-219, priority: 'Low' }
+  active[In progress]
+    t3[Migrate auth middleware]@{ ticket: ENG-208, assigned: 'agent', priority: 'High' }
+  review[In review]
+    t4[Fix webhook retry jitter]@{ ticket: ENG-204, assigned: 'maya' }
+  done[Done]
+    t5[Enable strict mode in shared]@{ ticket: ENG-201 }
+```
+
+</details>
+
 ### Plan a release
 
 > Turn the open issues for 2.0 into a schedule. We have two engineers and want to ship by mid-November.
@@ -353,6 +510,67 @@ gantt
     Docs and changelog :docs, after api, 4d
     Beta               :beta, after sdk, 4d
     Launch 2.0         :crit, milestone, after beta, 0d
+```
+
+</details>
+
+### Find where CI time goes
+
+> Our CI pipeline takes over 14 minutes. Parse the last run's timings and show where the time goes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/ci-breakdown-dark.png">
+  <img alt="CI pipeline breakdown: Tests account for 640 of 870 seconds, with Playwright E2E alone taking almost half the run." src="docs/examples/ci-breakdown-light.png">
+</picture>
+
+**CI pipeline breakdown.** Tests account for 640 of 870 seconds, with Playwright E2E alone taking nearly half the run; sharding E2E will move the needle more than optimizing the build.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+---
+config:
+  treemap:
+    valueFormat: '0,0'
+---
+treemap-beta
+"CI Pipeline (seconds)"
+  "Tests"
+    "E2E Playwright": 410
+    "Integration": 185
+    "Unit": 45
+  "Build"
+    "Typecheck": 70
+    "Bundle": 55
+  "Setup"
+    "Install deps": 65
+    "Docker pull": 40
+```
+
+</details>
+
+### Benchmark latency before and after a fix
+
+> Run the checkout benchmark across each optimization commit and plot p50 and p95 latency.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/latency-check-dark.png">
+  <img alt="Checkout API latency: Adding the composite index cut p95 latency from 250 ms to 145 ms; caching brought it under 100 ms." src="docs/examples/latency-check-light.png" width="680">
+</picture>
+
+**Checkout API latency.** Adding the composite index accounted for the biggest drop, cutting p95 from 250 ms to 145 ms; query caching brought it below the 100 ms budget.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+xychart
+  title "Checkout API latency across deploys (ms)"
+  x-axis ["Before", "Pool", "Index", "Cache", "After"]
+  y-axis "Milliseconds" 0 --> 320
+  line "p95" [295, 250, 145, 118, 96]
+  line "p50" [110, 95, 58, 46, 38]
 ```
 
 </details>
@@ -420,6 +638,32 @@ ishikawa-beta
 
 </details>
 
+### Document a query or CLI grammar
+
+> Read the log search parser and draw the supported filter grammar so we can drop it into the docs.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples/query-grammar-dark.png">
+  <img alt="Log filter syntax: Queries chain field:value clauses with AND or OR and optional NOT negation; values can be bare words or quoted." src="docs/examples/query-grammar-light.png" width="680">
+</picture>
+
+**Log filter syntax.** Queries chain `field:value` clauses with `AND` or `OR` and optional `NOT` negation; values accept either bare words or double-quoted strings.
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
+railroad-ebnf-beta
+title "Log filter syntax"
+
+query = clause ( ( "AND" | "OR" ) clause )* ;
+clause = [ "NOT" ] field ":" value ;
+field = "service" | "level" | "status" | "trace" ;
+value = word | '"' word '"' ;
+```
+
+</details>
+
 ### Check how the agent will split up the work
 
 > Migrate the remaining class components to hooks. Use subagents, and show me the plan before you start.
@@ -462,17 +706,18 @@ agentflow-beta LR
 ```
 
 </details>
+
 ## What it can draw
+
+All 32 diagram types from [pele's examples](https://pele.run/examples):
 
 | Kind | Diagrams |
 | --- | --- |
-| Flow and process | flowchart, sequence, state, swimlane, user journey, agentflow |
-| Structure | architecture, class, entity relationship, block, C4, tree view, requirement |
-| Time and work | Gantt, timeline, kanban, git graph, event modeling |
-| Ideas and analysis | mind map, Ishikawa, Cynefin, Wardley map, Venn, quadrant |
-| Numbers | pie, XY, sankey, treemap, radar, packet |
-
-See [pele's examples](https://pele.run/examples) for each one.
+| Flow, agents and behavior | flowchart, sequence, state, swimlane, user journey, agentflow |
+| Structure, code and protocols | architecture, C4 (context, container, component, dynamic, deployment), class, entity relationship, block, tree view, event modeling, use case, requirement, packet, railroad (EBNF, ABNF, PEG) |
+| Time, work and git | Gantt, timeline, kanban, git graph |
+| Analysis and decisions | mind map, Ishikawa, Cynefin, Wardley map, Venn, quadrant |
+| Numbers and flows | pie, XY, sankey, treemap, radar |
 
 ## How it works
 
@@ -484,8 +729,8 @@ flowchart LR
 ```
 
 The plugin adds a small local server and a `visualize` skill that teaches the agent when a diagram helps and which
-kind to draw. The server checks each diagram with [pele](https://pele.run), Obsidian's Mermaid renderer, and pushes
-it to the open board page, which renders it at your screen's width in light or dark mode.
+of pele's 32 chart types to draw. The server checks each diagram with [pele](https://pele.run), Obsidian's Mermaid
+renderer, and pushes it to the open board page, which renders it at your screen's width in light or dark mode.
 
 ## Settings
 
@@ -510,6 +755,8 @@ Cloud and remote agent sessions run the server on another machine, so the board 
 | --- | --- | --- |
 | Claude Code | `claude plugin update pele-board@pele-board`, then restart | `claude plugin uninstall pele-board@pele-board` |
 | Codex | `codex plugin marketplace upgrade pele-board`, then start a new session | `codex plugin remove pele-board@pele-board` |
+| Antigravity | Re-run `agy plugin install https://github.com/ossianravn/pele-agent-plugin/tree/main/plugin` | `agy plugin uninstall pele-board` |
+| Gemini CLI | `gemini extensions update pele-board`, then restart | `gemini extensions uninstall pele-board` |
 
 The plugin stores no files outside its installed folder.
 
@@ -518,15 +765,17 @@ The plugin stores no files outside its installed folder.
 ```sh
 npm install
 npm run typecheck
-npm run build           # bundles src/ and web/ into plugin/dist/, which is committed
-npm run check:examples  # renders every Mermaid example in the skill with the pinned pele
+npm run build           # bundles src/ and web/ into plugin/dist/ and syncs skills/ for Gemini CLI
+npm run check:examples  # verifies all skill and README examples, all 32 pele types, skills sync and versions
 ```
 
-Users install only the `plugin/` folder, which holds the manifests, the skill and the bundled server; the build
-tools at the repository root never reach them. `plugin/dist/` is committed because Codex runs plugins without
-installing dependencies. Rebuild it after changing `src/` or `web/`, and keep the version in `package.json`,
-`plugin/plugin.json`, `plugin/.claude-plugin/plugin.json` and `src/server.ts` in step. Tested hosts and versions
-are in [docs/compatibility.md](docs/compatibility.md).
+Claude Code, Codex and Antigravity install the `plugin/` folder, which holds the manifests, the skill and the
+bundled server; Gemini CLI installs from the repository root using `gemini-extension.json` and the synced `skills/`
+directory. `plugin/dist/` is committed so installs need no `npm install`. Rebuild after changing `src/`, `web/` or
+`plugin/skills/`, and keep the version in `package.json`, `src/server.ts`, `plugin/plugin.json`,
+`plugin/.claude-plugin/plugin.json`, `plugin/.antigravity-plugin/plugin.json`, `gemini-extension.json` and
+`plugin/gemini-extension.json` in step (`npm run check:examples` checks this). Tested hosts and versions are in
+[docs/compatibility.md](docs/compatibility.md).
 
 ## License
 

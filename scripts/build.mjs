@@ -27,6 +27,10 @@ await cp('web', 'plugin/dist/web', { recursive: true });
 await cp(require.resolve('pele/global'), 'plugin/dist/web/pele.global.js');
 await cp('LICENSE', 'plugin/LICENSE');
 await writeFile('plugin/dist/THIRD_PARTY_LICENSES.txt', await notices(['pele', ...bundledPackages(metafile)]));
+// Gemini CLI installs from the repository root and discovers skills under skills/,
+// while Claude Code, Codex and Antigravity install from plugin/. Keep them in sync.
+await rm('skills', { recursive: true, force: true });
+await cp('plugin/skills', 'skills', { recursive: true });
 
 function bundledPackages({ inputs }) {
   const names = Object.keys(inputs)
