@@ -176,6 +176,46 @@ function connect() {
   events.addEventListener('remove', (event) => onRemove(JSON.parse(event.data)));
 }
 
+/* Theme */
+
+const THEME_KEY = 'pele-board-theme';
+const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+const themeToggle = $('theme-toggle');
+const themeButtons = themeToggle ? [...themeToggle.querySelectorAll('[data-theme-value]')] : [];
+
+function activeTheme() {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === 'light' || explicit === 'dark') return explicit;
+  return darkMedia.matches ? 'dark' : 'light';
+}
+
+function syncThemeUi() {
+  if (!themeToggle) return;
+  const theme = activeTheme();
+  themeToggle.dataset.active = theme;
+  for (const button of themeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+  }
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.cookie = `${THEME_KEY}=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {}
+  syncThemeUi();
+}
+
+for (const button of themeButtons) {
+  button.addEventListener('click', () => setTheme(button.dataset.themeValue));
+}
+darkMedia.addEventListener('change', () => {
+  if (!document.documentElement.dataset.theme) syncThemeUi();
+});
+syncThemeUi();
+requestAnimationFrame(() => themeToggle?.setAttribute('data-ready', 'true'));
+
 /* Actions */
 
 $('copy').addEventListener('click', async () => {

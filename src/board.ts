@@ -18,6 +18,7 @@ const ASSETS: Record<string, string> = {
   '/': 'index.html',
   '/board.css': 'board.css',
   '/board.js': 'board.js',
+  '/theme.js': 'theme.js',
   '/pele.global.js': 'pele.global.js',
 };
 

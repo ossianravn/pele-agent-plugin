@@ -730,7 +730,8 @@ flowchart LR
 
 The plugin adds a small local server and a `visualize` skill that teaches the agent when a diagram helps and which
 of pele's 32 chart types to draw. The server checks each diagram with [pele](https://pele.run), Obsidian's Mermaid
-renderer, and pushes it to the open board page, which renders it at your screen's width in light or dark mode.
+renderer, and pushes it to the open board page, which renders it at your screen's width in light or dark mode (with a
+theme toggle in the sidebar).
 
 ## Settings
 

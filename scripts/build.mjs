@@ -20,7 +20,8 @@ const { metafile } = await build({
   legalComments: 'none',
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
 });
-// The board script ships as written; parsing it here makes a syntax error fail the build.
+// The board scripts ship as written; parsing them here makes a syntax error fail the build.
+await transform(await readFile('web/theme.js', 'utf8'), { loader: 'js' });
 await transform(await readFile('web/board.js', 'utf8'), { loader: 'js' });
 await mkdir('plugin/dist/web', { recursive: true });
 await cp('web', 'plugin/dist/web', { recursive: true });
